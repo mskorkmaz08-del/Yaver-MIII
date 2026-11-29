@@ -27,6 +27,24 @@ const app = {
   run: null, // the running workout
 };
 
+// ------------------------------------------------------------ inside Yaver M III
+// With ?embed, CVT runs inside the app's Health › CVT screen. It tells the app how tall it
+// is, when it needs the whole screen (training, or a sheet open) and when a workout was saved.
+const EMBED = document.documentElement.classList.contains("embed");
+const tell = (msg) => { if (EMBED) parent.postMessage({ cvt: true, ...msg }, location.origin); };
+let wasFull = null;
+function frameState() {
+  if (!EMBED) return;
+  const full = document.body.classList.contains("training") || document.body.classList.contains("sheet-open");
+  if (full !== wasFull) { wasFull = full; tell({ type: "full", on: full }); }
+  if (!full) tell({ type: "height", h: Math.ceil(document.getElementById("views").scrollHeight + document.getElementById("tabs").offsetHeight + 24) });
+}
+if (EMBED) {
+  new ResizeObserver(frameState).observe(document.body);
+  new MutationObserver(frameState).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("load", frameState);
+}
+
 // ------------------------------------------------------------ boot
 async function boot() {
   buildSelects();
@@ -535,7 +553,7 @@ function showSummary(session, fresh, scrollTo = 0) {
       const caps = (session._captures || []).filter((c) => keep.some((s) => s.captureId === c.id));
       for (const c of caps) { const s = keep.find((x) => x.captureId === c.id); c.exercise = s.exercise; c.setIndex = keep.indexOf(s); await store.saveCapture(c); }
       const { _captures, ...plain } = session;
-      if (keep.length) await store.saveSession(plain);
+      if (keep.length) { await store.saveSession(plain); tell({ type: "saved" }); }
       if (keep.length) sync.queueAfterSave();
       closeSheet();
       toast(learn.length ? `Saved. Learned from ${learn.length} corrected samples.` : "Workout saved.", 2500);
@@ -764,8 +782,9 @@ function openSheet(html) {
   $("#sheetBody").innerHTML = html;
   $("#sheet").hidden = false; $("#sheetBack").hidden = false;
   $("#sheet").scrollTop = 0;
+  document.body.classList.add("sheet-open");
 }
-function closeSheet() { player?.destroy(); viewer?.destroy(); player = viewer = null; $("#sheet").hidden = true; $("#sheetBack").hidden = true; }
+function closeSheet() { player?.destroy(); viewer?.destroy(); player = viewer = null; $("#sheet").hidden = true; $("#sheetBack").hidden = true; document.body.classList.remove("sheet-open"); }
 
 // ------------------------------------------------------------ history
 async function renderHistory() {
@@ -887,6 +906,7 @@ function bindSettings() {
       if (d.examples?.length) await store.addExamples(d.examples.map(({ id, ...rest }) => rest));
       await refreshPersonal();
       $("#storageInfo").textContent = `Imported ${d.sessions?.length || 0} workouts.`;
+      tell({ type: "saved" });
     } catch (err) { $("#storageInfo").textContent = `Import failed: ${err.message}`; }
     e.target.value = "";
   });

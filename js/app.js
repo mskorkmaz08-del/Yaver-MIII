@@ -286,7 +286,7 @@ async function start() {
   // Redraw after any change, batched so a burst of writes draws once.
   let pending;
   // (The map keeps its own state, so data changes don't redraw it.)
-  db.onChange((store, id) => { if (store === 'kv' && (id === 'theme' || id === 'accent')) applyTheme(); if (current === 'map' || current === 'program' || (store === 'kv' && (/^sync/.test(String(id)) || current === 'settings'))) return; if (store !== 'kv') mech.kick(90); clearTimeout(pending); pending = setTimeout(draw, 30); });
+  db.onChange((store, id) => { if (store === 'kv' && (id === 'theme' || id === 'accent')) applyTheme(); if (current === 'cvt') { if (store !== 'kv') cvtView.update(); return; } if (current === 'map' || current === 'program' || (store === 'kv' && (/^sync/.test(String(id)) || current === 'settings'))) return; if (store !== 'kv') mech.kick(90); clearTimeout(pending); pending = setTimeout(draw, 30); });
   // Midnight rollover, coming back to the app, etc.
   document.addEventListener('visibilitychange', () => { if (!document.hidden && current !== 'map' && current !== 'program') draw(); if (!document.hidden) { syncAppleCalendar().catch(() => {}); CV.refresh().catch(() => {}); } });
   window.addEventListener('hashchange', () => { if (takeConnectLink()) return go('settings'); const h = location.hash.slice(1); if (h !== (param ? `${current}/${encodeURIComponent(param)}` : current)) go(h); });

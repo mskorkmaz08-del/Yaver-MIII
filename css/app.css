@@ -2421,9 +2421,20 @@ details.more[open] { display: flex; flex-direction: column; gap: 12px; }
 .hm-set.off > :not(.field.check) { display: none; }
 .hm-set .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 380px) { .hm-scale button { width: 30px; } }
-.cvt-start .btn.wide { display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; }
+/* CVT runs inside Health › CVT (js/views/cvt.js); training fills the screen */
+.cvt-frame-wrap { margin: 0; }
+.cvt-frame { display: block; width: 100%; height: 560px; border: 0; background: transparent; color-scheme: normal; transition: height .25s var(--ease); }
+body.cvt-full .cvt-frame { position: fixed; inset: 0; width: 100vw; height: 100dvh !important; z-index: 500; background: #000; transition: none; }
+body.cvt-full { overflow: hidden; }
+body.cvt-full #view, body.cvt-full #view > * { transform: none !important; animation: none !important; filter: none !important; opacity: 1 !important; }
+body.cvt-full .tabbar, body.cvt-full #topbar, body.cvt-full .fab { visibility: hidden; }
+.cvt-summary { display: flex; flex-direction: column; gap: 12px; }
+.cvt-ex-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.cvt-note { padding: 0 4px; }
 .cvt-bal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
 .cvt-bal div { display: flex; flex-direction: column; gap: 4px; }
 .cvt-bal small { color: var(--c-muted); text-transform: capitalize; }
 .cvt-bal .bar { display: block; height: 4px; border-radius: 2px; background: var(--c-track); overflow: hidden; }
 .cvt-bal .bar i { display: block; height: 100%; background: var(--accent); }
+.cvt-sec { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 4px 0; }
+.cvt-sec h2 { margin: 0; font: 700 20px var(--display); letter-spacing: -.02em; }

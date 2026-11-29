@@ -1,7 +1,7 @@
 // Service worker for Yaver M III: keeps a copy of the app so it opens instantly and works
 // offline. Its scope is this app's folder, so it never touches Yaver M1's files or cache. Bump VERSION
 // whenever M III's files change.
-const VERSION = 'yaver-m3-v3';
+const VERSION = 'yaver-m3-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',

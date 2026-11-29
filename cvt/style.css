@@ -1,23 +1,46 @@
+/* CVT wears Yaver M III's design: the same light and dark surfaces, the accent picked in
+   Settings (shared through localStorage), system type and soft cards. The camera stage and
+   its HUD stay dark on purpose, whatever the theme. */
 :root {
-  --bg: #0b0d10;
-  --panel: #14181d;
-  --panel2: #1b2027;
-  --line: #262d36;
-  --text: #eef2f6;
-  --muted: #8b96a5;
-  --accent: #c8f560;
-  --accent-ink: #11160a;
-  --good: #49d17d;
-  --warn: #ffb84d;
-  --bad: #ff5f5f;
-  --blue: #5fb4ff;
-  --radius: 16px;
+  --bg: #f2f3f7; --panel: #ffffff; --panel2: #eef0f4; --line: rgba(17, 24, 39, .08); --line-2: rgba(17, 24, 39, .14);
+  --text: #11131a; --muted: #5c6270;
+  --accent: #2f6bff; --accent-2: #6f9bff; --accent-ink: #ffffff; --accent-soft: rgba(47, 107, 255, .1); --accent-text: #1f55e0;
+  --good: #1f9d55; --warn: #d97706; --bad: #e0413a; --blue: var(--accent-text);
+  --shadow: 0 1px 2px rgba(17, 24, 39, .05), 0 4px 16px -6px rgba(17, 24, 39, .08);
+  --glass: rgba(255, 255, 255, .78);
+  --radius: 20px;
+  --spring: linear(0, .06 2%, .24 5%, .53 10%, .79 16%, .94 22%, 1.02 29%, 1.035 35%, 1.025 44%, 1.004 60%, 1);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
-  --tabs-h: calc(58px + var(--safe-b));
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --tabs-h: calc(64px + var(--safe-b));
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-accent="violet"] { --accent: #7c4dff; --accent-2: #a98bff; --accent-soft: rgba(124, 77, 255, .11); --accent-text: #6a3df0; }
+:root[data-accent="teal"] { --accent: #0e9f9a; --accent-2: #4cc9c2; --accent-soft: rgba(14, 159, 154, .11); --accent-text: #0a7f7b; }
+:root[data-accent="green"] { --accent: #1f9d55; --accent-2: #5ccb8a; --accent-soft: rgba(31, 157, 85, .11); --accent-text: #177e44; }
+:root[data-accent="orange"] { --accent: #f2711c; --accent-2: #ffa35c; --accent-soft: rgba(242, 113, 28, .12); --accent-text: #cf5c0f; }
+:root[data-accent="pink"] { --accent: #e2457f; --accent-2: #ff86b0; --accent-soft: rgba(226, 69, 127, .11); --accent-text: #c4336a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0d12; --panel: #15181f; --panel2: #1c2029; --line: rgba(255, 255, 255, .07); --line-2: rgba(255, 255, 255, .13);
+    --text: #f3f4f7; --muted: #a3a8b5; --good: #3ccf7a; --warn: #f2a53a; --bad: #ff6a61;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 6px 20px -10px rgba(0, 0, 0, .7);
+    --glass: rgba(21, 24, 31, .78);
+    --accent-text: var(--accent-2); --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d12; --panel: #15181f; --panel2: #1c2029; --line: rgba(255, 255, 255, .07); --line-2: rgba(255, 255, 255, .13);
+  --text: #f3f4f7; --muted: #a3a8b5; --good: #3ccf7a; --warn: #f2a53a; --bad: #ff6a61;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 6px 20px -10px rgba(0, 0, 0, .7);
+  --glass: rgba(21, 24, 31, .78);
+  --accent-text: var(--accent-2); --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
   color-scheme: dark;
 }
+/* the camera stage is always dark */
+#stage #hud, .replay, .v3d { --text: #f3f4f7; --muted: #a3a8b5; --panel: #15181f; --panel2: #1c2029; --line: rgba(255, 255, 255, .1); color: #f3f4f7; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overscroll-behavior: none; }
 body { font-size: 15px; line-height: 1.4; }
@@ -181,8 +204,85 @@ input[type=url], input[type=password], input[type=email], input[type=text] { wid
 /* Hidden camera picture: still playing (pose tracking needs its frames), just not seen. */
 #video.unseen { opacity: 0; }
 
-/* back to Yaver Mark II */
+/* back to Yaver M III (only when CVT is opened on its own) */
 .back-home { display: inline-block; color: var(--muted); text-decoration: none; font-weight: 600; padding: 6px 2px; margin: -4px 0 6px; }
 .back-home:hover { color: var(--text); }
 #tabs .tab-home { flex: 0.8; background: none; border: 0; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; border-right: 1px solid var(--line); }
 #tabs .tab-home .ti { font-size: 21px; line-height: 1; }
+
+/* ---------- M III look ---------- */
+h1 { font-size: 30px; font-weight: 750; letter-spacing: -.025em; }
+h2 { font-size: 17px; letter-spacing: -.01em; }
+a { color: var(--accent-text); }
+.card, .item, .stat { border: 0; box-shadow: var(--shadow); }
+.card { padding: 18px; margin-bottom: 14px; }
+.item { transition: transform .35s var(--spring); }
+.item:active { transform: scale(.985); }
+.primary { background: var(--accent); background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent); color: var(--accent-ink); border-radius: 14px; min-height: 52px; box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent); transition: transform .35s var(--spring), filter .2s; }
+.primary:hover { filter: brightness(1.06); }
+.primary:active, .secondary:active { transform: scale(.97); }
+.secondary { border-radius: 12px; min-height: 44px; background: var(--panel2); border-color: transparent; transition: transform .35s var(--spring); }
+.seg { background: var(--panel2); border-radius: 12px; }
+.seg button { cursor: pointer; transition: background-color .2s, color .2s; }
+.seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+:root[data-theme="dark"] .seg button.on { background: #2a2f3a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button.on { background: #2a2f3a; } }
+select, input[type=url], input[type=password], input[type=email], input[type=text] { background: var(--panel2); border-color: transparent; border-radius: 12px; }
+select:focus, input:focus { outline: none; box-shadow: 0 0 0 4px var(--accent-soft); border-color: var(--accent); }
+.chip { background: var(--panel2); }
+.chip.good, .chip.warn, .chip.bad { background: color-mix(in srgb, currentColor 12%, transparent); }
+.setup { background: var(--bg); }
+.brand img { border-radius: 12px; }
+.sheet { background: var(--panel); border: 0; box-shadow: 0 -12px 40px -12px rgba(0, 0, 0, .35); border-radius: 24px 24px 0 0; }
+.sheet-back { background: rgba(0, 0, 0, .4); backdrop-filter: blur(2px); }
+.opt { background: var(--panel2); border-color: transparent; }
+.opt.on { border-color: var(--accent); background: var(--accent-soft); }
+.rec { border-left-color: var(--accent); }
+.dot.live { background: #3ccf7a; box-shadow: 0 0 0 4px rgba(60, 207, 122, .25); }
+.cue { background: rgba(224, 65, 58, .94); }
+.cue.ok { background: rgba(31, 157, 85, .94); color: #fff; }
+.round.big, .playbar .round { background: var(--accent); color: #fff; }
+.round .i, #tabs .i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tab bar: frosted glass with line icons, like M III's */
+#tabs { background: var(--glass); border-top: 1px solid var(--line); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); }
+#tabs button, #tabs .tab-home { cursor: pointer; font-size: 11px; font-weight: 600; gap: 3px; }
+#tabs .tab-home { border-right: 0; flex: 1; color: var(--muted); }
+#tabs button.on { color: var(--accent-text); }
+#tabs button.on .i { stroke: var(--accent); stroke-width: 2.1; }
+
+/* wide screens: content in a readable column, tabs float as a pill */
+@media (min-width: 768px) {
+  .setup > *, .bar > *, .pad, .list { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .setup { padding-top: calc(32px + var(--safe-t)); }
+  #tabs { left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); width: min(640px, calc(100% - 28px)); height: 64px; padding: 0 6px; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 40px -12px rgba(0, 0, 0, .25); }
+  #views { bottom: 0; }
+  .view { padding-bottom: 96px; }
+  .sheet { left: 50%; right: auto; width: min(720px, 100%); transform: translateX(-50%); }
+}
+
+/* ---------- inside Yaver M III (cvt/?embed): the app's chrome is the frame ----------
+   Not training, the page flows and the frame grows to fit; the sub-tabs sit on top as
+   pills. Training, or with a sheet open, the frame fills the screen and this goes back to
+   the full-screen layout. */
+html.embed, html.embed body { height: auto; background: transparent; overscroll-behavior: auto; }
+html.embed .back-home, html.embed .brand, html.embed #tabs .tab-home { display: none; }
+html.embed body:not(.training):not(.sheet-open) #views { position: static; }
+html.embed body:not(.training):not(.sheet-open) .view { position: static; overflow: visible; padding-bottom: 8px; }
+html.embed body:not(.training):not(.sheet-open) #stage { position: static; background: none; overflow: visible; }
+html.embed body:not(.training):not(.sheet-open) #video, html.embed body:not(.training):not(.sheet-open) #overlay { display: none; }
+html.embed body:not(.training):not(.sheet-open) .setup { position: static; padding: 0; background: none; overflow: visible; }
+html.embed .setup > *, html.embed .bar > *, html.embed .pad, html.embed .list { max-width: none; }
+html.embed .bar { position: static; padding: 4px 0 12px; background: none; }
+html.embed .bar h1 { font-size: 22px; }
+html.embed .pad, html.embed .list { padding-left: 0; padding-right: 0; }
+html.embed body:not(.training):not(.sheet-open) #tabs { position: static; transform: none; width: auto; height: auto; padding: 4px; margin: 0 0 16px; border: 0; border-radius: 14px; background: var(--panel2); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; gap: 4px; }
+html.embed body:not(.training):not(.sheet-open) #tabs button { flex-direction: row; gap: 6px; padding: 9px 6px; border-radius: 10px; font-size: 13.5px; }
+html.embed body:not(.training):not(.sheet-open) #tabs button.on { background: var(--panel); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+html.embed body:not(.training):not(.sheet-open) #tabs .i { width: 17px; height: 17px; }
+html.embed body.sheet-open #tabs { display: none; }
+html.embed body.sheet-open #views { inset: 0; }
+html.embed body.sheet-open .sheet-back { background: rgba(0, 0, 0, .45); }
+@media (max-width: 480px) { html.embed body:not(.training):not(.sheet-open) #tabs button { flex-direction: column; gap: 2px; padding: 7px 2px; font-size: 11px; } }
+html.embed body:not(.training):not(.sheet-open) { display: flex; flex-direction: column; }
+html.embed body:not(.training):not(.sheet-open) #tabs { order: -1; }
