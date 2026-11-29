@@ -2,7 +2,7 @@
 
 Yaver for anyone: a study program you build that adapts to you, a health tracker with food logging and CVT (a computer vision trainer that counts reps and scores your form from the camera), calendar, money, habits, people, a map and an AI assistant that can do things for you. Light and dark, phone, iPad and computer layouts, works offline.
 
-Live at **https://mskorkmaz08-del.github.io/yaver-miii/** once GitHub Pages is on.
+Live at **https://mskorkmaz08-del.github.io/Yaver-MIII/** once GitHub Pages is on.
 
 ## Put it online (GitHub Pages)
 

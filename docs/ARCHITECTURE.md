@@ -2,7 +2,7 @@
 
 ## What it is
 
-Yaver M III, live at https://mskorkmaz08-del.github.io/yaver-miii/, is Yaver for anyone. It has every section of this app (study, lessons with the workshop, cards and tests, calendar, money, food, habits, body, people, map, skills, the assistant and its tools, voice, sync) but not Mustafa's fixed study program, and none of the personal wording in the screens or the assistant's prompt.
+Yaver M III, live at https://mskorkmaz08-del.github.io/Yaver-MIII/, is Yaver for anyone. It has every section of this app (study, lessons with the workshop, cards and tests, calendar, money, food, habits, body, people, map, skills, the assistant and its tools, voice, sync) but not Mustafa's fixed study program, and none of the personal wording in the screens or the assistant's prompt.
 
 - **A program you build.** On first open, a four-step builder asks what you want to learn (presets for coding, data, a language, an exam, school, or your own), your subjects (level, priority, topics, links), when you study (days, one to three sessions a day, 25 to 90 minutes, a fixed timetable or "whenever I'm ready") and how it should adapt. Each topic becomes one lesson. You can also just tell Yaver what you want, and it builds or changes the program with `set_study_program`.
 - **Lessons without and with AI.** Every lesson starts as a short plan that works offline (recall, learn, practice, exit questions). "Write week n with Yaver" has the assistant write full lessons at your level into the `courseLessons` store.

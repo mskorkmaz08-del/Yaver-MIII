@@ -27,7 +27,7 @@ It also **records every set as a 3D skeleton** (33 body points, about 20 frames/
 video: ~100 KB per set) that you can replay as a **3D model next to a perfect-form
 "ghost"**, and **uploads the captures to your Supabase server** for analysis and training.
 
-Part of **Yaver M III** (Health › CVT, https://mskorkmaz08-del.github.io/yaver-miii/); it started as CaliCoach in Yaver Mark II
+Part of **Yaver M III** (Health › CVT, https://mskorkmaz08-del.github.io/Yaver-MIII/); it started as CaliCoach in Yaver Mark II
 (`mskorkmaz08-del/yaver-m2`, where the Python lab still lives).
 
 ```
