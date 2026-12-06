@@ -19,7 +19,7 @@ async function open(device, { scheme = 'dark', path = '' } = {}) {
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await page.goto(base + path);
-  await page.waitForSelector('.title');
+  await page.waitForSelector('.top');
   return { ctx, page, errors };
 }
 const tick = (page, title) => page.locator('.task, .hero', { hasText: title }).locator('.check').first().click();
@@ -88,7 +88,7 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(
   ok(all.some(t => t.title === 'Read 10 pages' && !t.done && t.date === day(1)), 'a repeating task comes back tomorrow');
   let xp = await page.evaluate(async () => (await import('./js/game.js')).totalXp());
   ok(xp === 25, `finishing a normal task gives 25 XP (got ${xp})`);
-  ok((await page.textContent('.dayprog b')).startsWith('1/'), 'the day bar moves');
+  ok((await page.textContent('.score .num')).startsWith('1/'), 'the day\'s number moves');
 
   // undo
   await page.click('.toast button');
@@ -104,7 +104,7 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(
   ok(badges.includes('first') && badges.includes('big'), 'badges are earned (first task, big task)');
 
   // reload: everything is still there
-  await page.reload(); await page.waitForSelector('.title');
+  await page.reload(); await page.waitForSelector('.top');
   ok((await tasks(page)).length === 3 && await page.evaluate(async () => (await import('./js/game.js')).totalXp()) >= 60, 'data survives a reload');
 
   // edit a task
@@ -134,8 +134,8 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(
 
   // Settings: theme
   await page.click('button[aria-label=Settings]');
-  await page.click('.seg button:has-text("Paper")');
-  ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'paper', 'the look switches to Paper');
+  await page.click('.seg button:has-text("Light")');
+  ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'the look switches to Light');
   await shot(page, 'phone-settings');
   await page.click('.sheet .btn:has-text("Done")');
   ok(errors.length === 0, 'no console errors on the phone' + (errors.length ? ': ' + errors.join(' | ') : ''));
@@ -175,7 +175,7 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(
     if (path === '/status') return route.fulfill({ json: { ok: true, bot: 'yaver_test_bot', webhook: true, owner: true, ai: true }, headers: cors });
     return route.fulfill({ status: 404, headers: cors });
   });
-  await page.goto(base); await page.waitForSelector('.title');
+  await page.goto(base); await page.waitForSelector('.top');
   await page.goto(base + '#me'); await page.click('button[aria-label=Settings]');
   await page.click('.set .btn:has-text("Set up")');
   await page.fill('input[aria-label="Bot service address"]', 'https://bot.example');
@@ -199,7 +199,7 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(
 }
 
 // ---------- demo data on a laptop and an iPad, both looks ----------
-for (const [name, device, scheme] of [['desk-night', { viewport: { width: 1280, height: 800 } }, 'dark'], ['desk-paper', { viewport: { width: 1280, height: 800 } }, 'light'], ['ipad', devices['iPad Mini'], 'light']]) {
+for (const [name, device, scheme] of [['desk-dark', { viewport: { width: 1280, height: 800 } }, 'dark'], ['desk-light', { viewport: { width: 1280, height: 800 } }, 'light'], ['ipad', devices['iPad Mini'], 'light']]) {
   const { ctx, page, errors } = await open(device, { scheme, path: '?demo' });
   await page.waitForSelector('.task');
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no sideways scroll`);

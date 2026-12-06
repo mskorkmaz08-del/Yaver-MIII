@@ -31,7 +31,7 @@ function chipRow(options, value, onPick, style = () => ({})) {
   return { el: row, set: draw };
 }
 const areaOptions = () => Object.entries(game.AREAS).map(([k, a]) => [k, a.name, a.glyph]);
-const areaStyle = k => ({ '--chip': game.AREAS[k].color, '--on-chip': '#14122b' });
+const areaStyle = k => ({ '--chip': game.AREAS[k].color });
 const sizeOptions = () => Object.entries(game.SIZES).map(([k, s]) => [k, `${s.name} · ${s.xp} XP`]);
 
 // ---------- Composer ----------

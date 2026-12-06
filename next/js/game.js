@@ -6,12 +6,12 @@ import { today, addDays, fromYmd, ymd } from './dates.js';
 
 // Life areas. Each one is a stat you level up, with its own colour and glyph.
 export const AREAS = {
-  body:   { name: 'Body',   color: 'var(--c-lime)',    glyph: '◆' },
-  mind:   { name: 'Mind',   color: 'var(--c-cyan)',    glyph: '✦' },
-  work:   { name: 'Work',   color: 'var(--c-yellow)',  glyph: '▲' },
-  people: { name: 'People', color: 'var(--c-pink)',    glyph: '●' },
-  home:   { name: 'Home',   color: 'var(--c-orange)',  glyph: '■' },
-  money:  { name: 'Money',  color: 'var(--c-violet)',  glyph: '★' },
+  body:   { name: 'Body',   color: 'var(--a-body)',    glyph: '◆' },
+  mind:   { name: 'Mind',   color: 'var(--a-mind)',    glyph: '✦' },
+  work:   { name: 'Work',   color: 'var(--a-work)',  glyph: '▲' },
+  people: { name: 'People', color: 'var(--a-people)',    glyph: '●' },
+  home:   { name: 'Home',   color: 'var(--a-home)',  glyph: '■' },
+  money:  { name: 'Money',  color: 'var(--a-money)',  glyph: '★' },
 };
 export const SIZES = { s: { name: 'Quick', xp: 10 }, m: { name: 'Normal', xp: 25 }, l: { name: 'Big', xp: 60 } };
 

@@ -7,9 +7,9 @@ import * as ai from '../ai.js';
 
 export function applyTheme() {
   const pref = localStorage.getItem('yaverLook') || 'auto';
-  const theme = pref === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : 'night') : pref;
+  const theme = pref === 'light' || (pref === 'auto' && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'paper' ? '#f4efe4' : '#0b0b14');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'light' ? '#f3f6fb' : '#080b11');
 }
 
 const seg = (options, value, onPick) => {
@@ -31,8 +31,8 @@ export function openSettings() {
   } });
   sheet(h('div', {},
     h('h2', {}, 'Settings'),
-    row('Look', 'Night, Paper, or follow the device', seg([['auto', 'Auto'], ['night', 'Night'], ['paper', 'Paper']], localStorage.getItem('yaverLook') || 'auto', v => { localStorage.setItem('yaverLook', v); applyTheme(); })),
-    row('Sounds', 'A short blip when you finish something', seg([[true, 'On'], [false, 'Off']], JSON.parse(localStorage.getItem('yaverSound') ?? 'true'), v => localStorage.setItem('yaverSound', JSON.stringify(v)))),
+    row('Look', 'Dark, light, or follow the device', seg([['auto', 'Auto'], ['dark', 'Dark'], ['light', 'Light']], localStorage.getItem('yaverLook') || 'auto', v => { localStorage.setItem('yaverLook', v); applyTheme(); })),
+    row('Sounds', 'A soft tone when you finish something', seg([[true, 'On'], [false, 'Off']], JSON.parse(localStorage.getItem('yaverSound') ?? 'true'), v => localStorage.setItem('yaverSound', JSON.stringify(v)))),
     row('Name', null, name),
     row('Telegram bot', tg.configured() ? 'Connected. Send it tasks, voice and video notes.' : 'Send tasks, voice and video notes from Telegram', h('button.btn.small', { onclick: openTelegram }, tg.configured() ? 'Manage' : 'Set up')),
     h('label.f', {}, 'Gemini key (voice notes and Smart add)'), keyField('geminiKey', 'Gemini API key'),

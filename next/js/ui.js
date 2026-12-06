@@ -109,15 +109,15 @@ export function blip(kind = 'done') {
   } catch { /* audio blocked */ }
 }
 
-// A comic-style starburst with a word, plus ink dots flying out, at a point on screen.
-export function burst(x, y, word, color = 'var(--c-yellow)') {
+// A ring of light that opens from a point on screen, with a few sparks.
+export function burst(x, y) {
   if (reduced()) return;
   const layer = h('div.fx', { style: { left: x + 'px', top: y + 'px' } });
-  const star = h('div.burst', { style: { '--c': color } }, h('span', {}, word));
+  const star = h('div.burst');
   layer.append(star);
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + Math.random() * 0.3, d = 60 + Math.random() * 70;
-    layer.append(h('i.dot', { style: { '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px', '--s': (4 + Math.random() * 8) + 'px', background: ['var(--c-pink)', 'var(--c-cyan)', 'var(--c-yellow)', 'var(--c-lime)'][i % 4] } }));
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2 + Math.random() * 0.3, d = 40 + Math.random() * 50;
+    layer.append(h('i.dot', { style: { '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px', '--s': (3 + Math.random() * 5) + 'px' } }));
   }
   document.body.append(layer);
   setTimeout(() => layer.remove(), 900);
@@ -133,8 +133,7 @@ export function levelUp(level, title) {
   blip('level'); haptic([20, 40, 20]);
   const el = h('div.levelup', { onclick: () => close() },
     h('div.lu-card', {},
-      h('div.lu-kicker', {}, 'SYSTEM'),
-      h('div.lu-big', {}, 'LEVEL UP'),
+      h('div.lu-big', {}, 'Level up'),
       h('div.lu-num', {}, String(level)),
       h('div.lu-title', {}, 'You are now a ', h('b', {}, title)),
       h('div.lu-tap', {}, 'tap to continue')));
