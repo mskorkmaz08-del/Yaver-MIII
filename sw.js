@@ -1,7 +1,7 @@
 // Service worker for Yaver M III: keeps a copy of the app so it opens instantly and works
 // offline. Its scope is this app's folder, so it never touches Yaver M1's files or cache. Bump VERSION
 // whenever M III's files change.
-const VERSION = 'yaver-m3-v4';
+const VERSION = 'yaver-m3-v5';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
@@ -78,8 +78,8 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  // only M III's own old caches: M1's ('yaver-v…') belong to the other app
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('yaver-m3-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // only M III's own old caches: M1's ('yaver-v…') and the new Yaver's ('yaver-m3-next-…') belong to the other apps
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('yaver-m3-') && !k.startsWith('yaver-m3-next-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
