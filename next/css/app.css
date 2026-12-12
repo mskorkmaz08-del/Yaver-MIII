@@ -54,6 +54,9 @@ h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -.02em; lin
 .title { font-size: 30px; font-weight: 700; letter-spacing: -.03em; margin-top: 6px; }
 .lvl { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; min-height: 44px; display: flex; align-items: center; gap: 6px; }
 .lvl b { color: var(--accent); font-weight: 500; }
+.lvl .mark { width: 26px; height: 26px; flex: none; margin-right: 2px; }
+.lvl .mark svg, .melogo svg, .lu-logo svg { display: block; width: 100%; height: 100%; }
+.melogo { width: 72px; height: 72px; margin-left: auto; flex: none; }
 
 /* ---------- The day's number ---------- */
 .score { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
@@ -252,6 +255,9 @@ code { font: 500 13px var(--mono); background: var(--surface-2); padding: 2px 6p
 .levelup.show { opacity: 1; }
 .lu-card { width: min(86vw, 340px); padding: 32px 24px; text-align: center; color: #e8eef8; background: #0d1522; border: 1px solid #2b4a78; border-radius: 28px; box-shadow: 0 0 80px rgba(61,123,255,.35); transform: scale(.9) translateY(10px); transition: transform .45s cubic-bezier(.2,1.4,.4,1); }
 .levelup.show .lu-card { transform: none; }
+.lu-logo { width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 22px; box-shadow: 0 0 40px rgba(61,123,255,.45); animation: lu-spin .9s cubic-bezier(.2,1.2,.4,1); }
+@keyframes lu-spin { from { transform: rotate(-120deg) scale(.5); opacity: 0; } }
+.lu-grew { margin-top: 10px; font: 500 12px var(--mono); color: #6fb6ff; }
 .lu-big { font: 500 12px var(--mono); letter-spacing: .3em; text-transform: uppercase; color: #6fb6ff; }
 .lu-num { font: 700 120px/1 var(--display); letter-spacing: -.05em; margin: 10px 0; }
 .lu-title { color: #93a0b8; }

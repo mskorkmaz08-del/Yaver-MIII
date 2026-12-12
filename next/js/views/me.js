@@ -1,5 +1,6 @@
 // Me: your level, the six life areas as stats, the last five weeks, and badges.
 
+import { logoSvg } from '../logo.js';
 import { h, icon } from '../ui.js';
 import * as game from '../game.js';
 import * as store from '../store.js';
@@ -15,7 +16,8 @@ export function render() {
     h('header.top', {}, h('div', {}, h('div.kicker', {}, 'Me'), h('h1.title', {}, store.setting('name', '') || 'Player one')),
       h('button.iconbtn', { 'aria-label': 'Settings', onclick: openSettings }, icon('gear'))),
     h('div.card.mecard', {},
-      h('div.row', { style: { alignItems: 'flex-end', position: 'relative', zIndex: 1 } }, h('div.num', {}, String(lv.level)), h('div', {}, h('small', {}, 'LEVEL'), h('div.who', {}, game.titleFor(lv.level)))),
+      h('div.row', { style: { alignItems: 'flex-end', position: 'relative', zIndex: 1 } }, h('div.num', {}, String(lv.level)), h('div', {}, h('small', {}, 'LEVEL'), h('div.who', {}, game.titleFor(lv.level))),
+        h('div.melogo', { title: 'Your logo grows as you level up', html: logoSvg(lv.level, { label: `Your logo at level ${lv.level}` }) })),
       h('div.bar', { style: { '--p': lv.pct, position: 'relative', zIndex: 1 } }, h('i')),
       h('small', { style: { position: 'relative', zIndex: 1, display: 'block', marginTop: '6px' } }, `${lv.into} / ${lv.need} XP to level ${lv.level + 1}`)),
     h('div.stats3', {},

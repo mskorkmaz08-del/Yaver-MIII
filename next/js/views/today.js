@@ -1,5 +1,6 @@
 // Today: how the day stands as one big number, the one thing to do next, then the rest.
 
+import { logoSvg } from '../logo.js';
 import { h, icon } from '../ui.js';
 import * as game from '../game.js';
 import * as store from '../store.js';
@@ -12,7 +13,7 @@ let showDone = false;
 
 export function levelChip() {
   const lv = game.levelOf(game.totalXp()), s = game.streak();
-  return h('a.lvl', { href: '#me', 'aria-label': `Level ${lv.level}, ${s} day streak` }, `Lv ${lv.level} ·`, h('b', {}, `${s} day streak`));
+  return h('a.lvl', { href: '#me', 'aria-label': `Level ${lv.level}, ${s} day streak` }, h('span.mark', { html: logoSvg(lv.level) }), `Lv ${lv.level} ·`, h('b', {}, `${s} day streak`));
 }
 
 // Seven small bars, Monday to Sunday: how much got done each day this week.

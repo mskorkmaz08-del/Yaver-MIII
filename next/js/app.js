@@ -10,6 +10,8 @@ import * as meView from './views/me.js';
 import * as tg from './telegram.js';
 import { seedDemo } from './demo.js';
 import { today } from './dates.js';
+import * as game from './game.js';
+import { syncTabIcon } from './logo.js';
 
 const VIEWS = { today: todayView, plan: planView, me: meView };
 const TABS = [['today', 'Today', 'today'], ['plan', 'Plan', 'plan'], ['me', 'Me', 'me']];
@@ -20,6 +22,7 @@ function render() {
   const r = route();
   const y = window.scrollY;
   view.replaceChildren(VIEWS[r].render());
+  syncTabIcon(game.levelOf(game.totalXp()).level);
   document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.view === r; t.classList.toggle('on', on); on ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
   window.scrollTo(0, y);
 }
