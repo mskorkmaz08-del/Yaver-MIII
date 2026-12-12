@@ -27,6 +27,7 @@ import * as teamsView from './views/teams.js';
 import * as bodyView from './views/body.js';
 import * as healthView from './views/health.js';
 import * as cvtView from './views/cvt.js';
+import * as missionsView from './views/missions.js';
 import * as CV from './cvt.js';
 import * as C from './course.js';
 import { initShortcuts } from './keys.js';
@@ -43,10 +44,10 @@ import { icon } from './icons.js';
 
 export const TABS = { home: ['home', 'Home', '1'], study: ['book', 'Study', '2'], calendar: ['calendar', 'Calendar', '3'], money: ['wallet', 'Money', '4'], health: ['heart', 'Health', '5'], cetele: ['tally', 'Habits', '6'], teams: ['users', 'People', '7'], map: ['map', 'Map', '8'], skills: ['trophy', 'Skills', '9'], settings: ['settings', 'Settings', ','] };
 
-const VIEWS = { home, cetele, money, calendar, study, diet, map: mapView, settings, course: courseView, lesson: lessonView, skills: skillsView, teams: teamsView, body: bodyView, program: programView, health: healthView, cvt: cvtView };
+const VIEWS = { home, cetele, money, calendar, study, diet, map: mapView, settings, course: courseView, lesson: lessonView, skills: skillsView, teams: teamsView, body: bodyView, program: programView, health: healthView, cvt: cvtView, missions: missionsView };
 // Screens that belong to a tab for highlighting.
 // Food, Body and CVT are tabs inside Health.
-const PARENT = { course: 'study', lesson: 'study', program: 'study', diet: 'health', body: 'health', cvt: 'health' };
+const PARENT = { missions: 'study', course: 'study', lesson: 'study', program: 'study', diet: 'health', body: 'health', cvt: 'health' };
 // On a phone these live under More.
 const MORE = ['money', 'health', 'cetele', 'teams', 'map', 'skills', 'settings'];
 let current = 'home';
@@ -298,6 +299,7 @@ async function start() {
   // Home Screen shortcuts: index.html?ask=1 opens the assistant straight away.
   const params = new URLSearchParams(location.search);
   if (params.has('ask')) openAssistant();
+  if (params.has('missions')) { db.setSetting('missionsOn', true); go('missions'); }
 
   onboarding();
 

@@ -87,6 +87,7 @@ export function render(root, go) {
   const youBody = html`
     <label class="field"><span>Your name</span><input name="userName" value="${s('userName', '')}" placeholder="Your name"></label>
     <label class="field"><span>About you (Yaver reads this)</span><textarea name="aboutMe" rows="3" placeholder="e.g. Engineering student, exams in January, trying to eat more protein, vegetarian…">${s('aboutMe', '')}</textarea></label>
+    ${raw(sw('missionsOn', 'Inventor missions (Study → Missions)', s('missionsOn', false)))}
     <label class="field"><span>Currency</span><select name="currency">${raw(currencyOptions().map(([c, l]) => `<option value="${c}" ${c ? '' : 'disabled'} ${c === s('currency', 'TRY') ? 'selected' : ''}>${l}</option>`).join(''))}</select></label>
     <div class="grid2">
       <label class="field"><span>Monthly budget</span><input name="monthlyBudget" type="number" inputmode="decimal" value="${s('monthlyBudget', 0) || ''}" placeholder="0 = none"></label>
@@ -165,6 +166,7 @@ export function render(root, go) {
     await db.setSetting('voiceAuto', fd.has('voiceAuto'));
     await db.setSetting('jarvis', fd.has('jarvis'));
     await db.setSetting('voiceMac', fd.has('voiceMac'));
+    await db.setSetting('missionsOn', fd.has('missionsOn'));
   };
   form.onsubmit = e => e.preventDefault();
   // Every change saves at once (text fields when you leave them); a small note confirms it.

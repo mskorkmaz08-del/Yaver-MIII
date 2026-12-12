@@ -3,6 +3,7 @@
 // expense, a meal, study, a meeting, a to-do; resume the next lesson; review cards), then a
 // one-tap +1 for each open Çetele minimum, then every screen. Typing filters the list; anything
 // that matches nothing goes to Yaver as a question. Arrow keys and Enter work on a keyboard.
+import * as MS from './missions.js';
 import * as CT from './cetele.js';
 import * as C from './course.js';
 import { html, raw, toast, haptic, dragToClose } from './util.js';
@@ -56,8 +57,8 @@ function items() {
       run: () => logCetele(r.id, check ? 1 : step, check),
     });
   }
-  const screens = [['home', 'home', 'Home'], ['study', 'book', 'Study'], ['course', 'route', 'My program'], ['program/edit', 'sliders', 'Edit study program'], ['calendar', 'calendar', 'Calendar'], ['money', 'wallet', 'Money'], ['health', 'heart', 'Health'], ['health/setup', 'sliders', 'Change health plan'], ['diet', 'leaf', 'Food'], ['cvt', 'camera2', 'CVT trainer'], ['cetele', 'tally', 'Habits'], ['body', 'body', 'Body'], ['teams', 'users', 'People'], ['map', 'map', 'Map'], ['skills', 'trophy', 'Skills'], ['settings', 'settings', 'Settings']];
-  for (const [to, ic, name] of screens) out.push({ group: 'Go to', icon: ic, label: name, run: () => goTo(to), keys: to });
+  const screens = [['home', 'home', 'Home'], ['study', 'book', 'Study'], ['course', 'route', 'My program'], ['missions', 'target', 'Missions'], ['program/edit', 'sliders', 'Edit study program'], ['calendar', 'calendar', 'Calendar'], ['money', 'wallet', 'Money'], ['health', 'heart', 'Health'], ['health/setup', 'sliders', 'Change health plan'], ['diet', 'leaf', 'Food'], ['cvt', 'camera2', 'CVT trainer'], ['cetele', 'tally', 'Habits'], ['body', 'body', 'Body'], ['teams', 'users', 'People'], ['map', 'map', 'Map'], ['skills', 'trophy', 'Skills'], ['settings', 'settings', 'Settings']];
+  for (const [to, ic, name] of screens) if (to !== 'missions' || MS.enabled()) out.push({ group: 'Go to', icon: ic, label: name, run: () => goTo(to), keys: to });
   return out;
 }
 

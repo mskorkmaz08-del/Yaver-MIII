@@ -10,6 +10,7 @@ import { openAssistant } from '../ai/assistant.js';
 import * as C from '../course.js';
 import { todayCard, bindToday } from './course.js';
 import { enterFocus } from '../focus.js';
+import * as M from '../missions.js';
 
 let tick;
 
@@ -40,6 +41,12 @@ export function render(root, go) {
     </div>
     ${raw(course ? '' : weekSegments(s.streak.perDay, s.dailyGoalMin))}
 
+    ${raw(!M.enabled() ? '' : (() => { const cur = M.current(), tt = M.totals(), next = cur?.tasks.find(x => !M.isDone(x.id)); return html`<button class="card mission-card" data-missions>
+      <div class="card-head"><p class="label">missions</p><span class="small mono muted">${tt.tasksDone}/${tt.tasks} tasks</span></div>
+      <b>${cur ? `Mission ${cur.n}: ${cur.name}` : 'All missions done'}</b>
+      <p class="small muted">${next ? `Next: ${next.name}. ${next.text}` : 'Every mission is done.'}</p>
+      <div class="bar"><div style="width:${raw(Math.round((tt.tasksDone / tt.tasks) * 100))}%"></div></div>
+    </button>`; })())}
     ${raw(todayCard())}
     ${raw(course ? html`<div class="btn-row"><button class="btn ghost" data-course>${raw(icon('route'))} My program</button><button class="btn ghost" data-cards>${raw(icon('check'))} ${C.dueCount()} cards due</button></div>` : '')}
 
@@ -104,6 +111,7 @@ export function render(root, go) {
 
   root.querySelector('[data-add]').onclick = () => studyForm();
   bindToday(root, go);
+  root.querySelector('[data-missions]')?.addEventListener('click', () => go('missions'));
   root.querySelector('[data-course]')?.addEventListener('click', () => go('course'));
   root.querySelector('[data-cards]')?.addEventListener('click', () => go('lesson/review'));
   root.querySelector('[data-plan]').onclick = () => openAssistant(course ? 'Look at my study program (get_study_program), my progress and my calendar for the next 7 days. Tell me which days look tight and suggest changes to my study days or times if they clash with meetings; change the program only after I agree.' : 'Help me set up a study program: ask what I want to learn and when I can study, then build it with set_study_program.');
