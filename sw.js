@@ -1,7 +1,7 @@
 // Service worker for Yaver M III: keeps a copy of the app so it opens instantly and works
 // offline. Its scope is this app's folder, so it never touches Yaver M1's files or cache. Bump VERSION
 // whenever M III's files change.
-const VERSION = 'yaver-m3-v5';
+const VERSION = 'yaver-m3-v6';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
@@ -65,6 +65,8 @@ const FILES = [
   'js/views/skills.js',
   'js/views/study.js',
   'js/views/teams.js',
+  'js/views/missions.js',
+  'js/missions.js',
   ...['circuit', 'sort', 'search', 'graph', 'structures', 'vectors', 'calculus', 'probability', 'data', 'trace', 'memory', 'git', 'shell'].map(f => `js/sims/${f}.js`),
   // CVT, the computer vision trainer (cvt/; demo.json is cached when first played)
   ...['index.html', 'style.css', 'model.json', 'app.js', 'capture.js', 'engine.js', 'guide.js', 'insights.js', 'pose.js', 'pose-worker.js', 'refs.js', 'replay.js', 'store.js', 'sync.js', 'viewer3d.js'].map(f => `cvt/${f}`),

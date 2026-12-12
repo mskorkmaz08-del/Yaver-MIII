@@ -2438,3 +2438,28 @@ body.cvt-full .tabbar, body.cvt-full #topbar, body.cvt-full .fab { visibility: h
 .cvt-bal .bar i { display: block; height: 100%; background: var(--accent); }
 .cvt-sec { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 4px 0; }
 .cvt-sec h2 { margin: 0; font: 700 20px var(--display); letter-spacing: -.02em; }
+
+/* Missions (Study → Missions): one card per mission, open to see its tasks */
+details.mission > summary { list-style: none; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+details.mission > summary::-webkit-details-marker { display: none; }
+details.mission > summary .i { width: 18px; height: 18px; color: var(--muted); transition: transform .2s; }
+details.mission[open] > summary .i { transform: rotate(180deg); }
+.ms-n { font: 600 22px/1 var(--sans); min-width: 28px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mission.now .ms-n, .mission.done .ms-n { color: var(--lume); }
+.ms-main { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ms-main small { color: var(--muted); font-size: 13px; }
+.ms-main em { font-style: normal; color: var(--lume); }
+.mission > .bar { margin: 12px 0 10px; }
+.ms-demo { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.ms-demo .label { margin-right: 6px; }
+.ms-task { display: flex; align-items: flex-start; gap: 10px; border-top: 1px solid var(--line); }
+.ms-task .task { flex: 1; align-items: flex-start; border-top: 0; text-decoration: none; }
+.ms-task .task input { margin-top: 2px; }
+.ms-task .task span { font-size: 14px; line-height: 1.45; }
+.ms-task.done .task { opacity: .45; }
+.ms-task .link-btn { padding: 10px 4px; min-height: 40px; }
+.mission .btn-row { margin-top: 10px; }
+.ms-intro { margin: 4px 0 12px; }
+.mission-card { display: block; width: 100%; text-align: left; }
+.mission-card b { display: block; margin: 2px 0 4px; }
+.mission-card .bar { margin-top: 10px; }

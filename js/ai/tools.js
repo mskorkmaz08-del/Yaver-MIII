@@ -17,6 +17,7 @@ import * as TR from '../training.js';
 import * as IN from '../insights.js';
 import * as H from '../health.js';
 import * as CV from '../cvt.js';
+import * as MS from '../missions.js';
 
 const date = { type: 'string', description: 'Day as YYYY-MM-DD in the user\'s local time. Defaults to today.' };
 const obj = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
@@ -403,6 +404,19 @@ const TOOLS = [
     input_schema: obj({ days: { type: 'number', description: 'How many days back, 1 to 180. Default 30.' } }),
     run: ({ days = 30 }) => ({ ...L.forAI(Math.max(1, Math.min(180, Math.round(days) || 30))), today_gaps: G.gaps().lines, last_suggestions: G.cached()?.items || [] }),
   },
+  // ----- Inventor missions (the user's hands-on path to building software and robots) -----
+  {
+    name: 'get_missions',
+    description: 'The user\'s inventor missions: nine missions of hands-on tasks (Python, algorithms, electronics, math, neural nets, vision, CAD and 3D printing, ROS 2, robot learning), each ending in a demo, with which tasks are done and the current mission. Call this whenever the user asks about a mission or a task, says they finished one, or asks what to do next.',
+    input_schema: obj({ mission: { type: 'number', description: 'Mission number 1-9; leave out for all.' } }),
+    run: ({ mission }) => MS.summary(mission),
+  },
+  {
+    name: 'tick_mission_task',
+    description: 'Mark a mission task done (or not done) by its id from get_missions. Only when the user says they finished it, ideally after they described or showed the result.',
+    input_schema: obj({ id: { type: 'string' }, done: { type: 'boolean', description: 'Default true.' } }, ['id']),
+    run: async ({ id, done = true }) => { await MS.setDone(id, done); const x = MS.findTask(id), m = MS.mission(x.mission); return { task: x.name, done, mission: m.n, mission_progress: MS.progress(m), next: m.tasks.find(t => !MS.isDone(t.id))?.name || null }; },
+  },
   // ----- Tasks & goals -----
   {
     name: 'add_task',
@@ -453,7 +467,7 @@ function slim(row) {
 export const toolDefinitions = TOOLS.map(({ run, ...def }) => def);
 
 // Which tools change data, so the chat can show a small receipt and screens refresh.
-export const WRITE_TOOLS = new Set(['log_health', 'set_health_plan', 'log_feeling', 'log_weight', 'log_workout', 'add_person', 'log_team_activity', 'log_cetele', 'set_cetele_item', 'complete_lesson', 'grade_card', 'record_test_result', 'save_lessons', 'set_study_program', 'log_practice', 'add_roadmap_milestones', 'complete_milestone', 'add_expense', 'delete_expense', 'add_meeting', 'update_meeting', 'delete_meeting', 'log_study', 'log_meal', 'add_task', 'complete_task', 'set_goal']);
+export const WRITE_TOOLS = new Set(['tick_mission_task', 'log_health', 'set_health_plan', 'log_feeling', 'log_weight', 'log_workout', 'add_person', 'log_team_activity', 'log_cetele', 'set_cetele_item', 'complete_lesson', 'grade_card', 'record_test_result', 'save_lessons', 'set_study_program', 'log_practice', 'add_roadmap_milestones', 'complete_milestone', 'add_expense', 'delete_expense', 'add_meeting', 'update_meeting', 'delete_meeting', 'log_study', 'log_meal', 'add_task', 'complete_task', 'set_goal']);
 
 export async function runTool(name, input) {
   const tool = TOOLS.find(t => t.name === name);
@@ -485,6 +499,7 @@ export function describeAction(name, input) {
     case 'log_study': return `Logged ${input.minutes} min of ${input.subject}`;
     case 'log_meal': return `Logged ${input.name} · ${input.calories} kcal`;
     case 'add_task': return `Task: ${input.title}`;
+    case 'tick_mission_task': return `${MS.findTask(input.id)?.name || 'Mission task'} ${input.done === false ? 'reopened' : 'done'}`;
     case 'complete_task': return 'Completed a task';
     case 'add_roadmap_milestones': return `Roadmap: +${input.milestones?.length || 0} milestones in ${input.subject}`;
     case 'complete_milestone': return input.done === false ? 'Milestone reopened' : 'Milestone done';

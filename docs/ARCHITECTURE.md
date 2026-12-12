@@ -13,6 +13,15 @@ Yaver M III, live at https://mskorkmaz08-del.github.io/Yaver-MIII/, is Yaver for
 - **Food, Body and CVT live inside Health.** Food is this app's diet tracking, including logging a photo or a typed meal at once while Gemini estimates it in the background. Body follows your goal weight; the athletic target and training plan appear only if "Athletic body" is a goal. CVT, the computer vision trainer, is CaliCoach from Mark II, renamed and built in at `cvt/`: it counts reps from the camera and scores your form, and its workouts count as active minutes, light Body's muscle map and are readable by the assistant (`get_cvt`).
 - **Separate data.** M III keeps its own database (`yaver-m3`), backups and encrypted sync file (`yaver-m3-sync.enc`), so it never mixes with Yaver M1's data; it can import an M1 backup. Its service worker only manages `yaver-m3-*` caches.
 
+## Inventor missions (Study → Missions)
+
+A personal learning path made from the owner's inventor readiness exam: nine missions of hands-on tasks (Workbench, Path planner, Sensors talk, Arm in code, First neural nets, Robot eyes, Make and move, ROS 2 robot, Learning robot), 43 tasks and about 115 hours, each mission ending with a demo. Because M III is for anyone, missions stay hidden until switched on: Settings › You and goals › *Inventor missions*, or opening the app with `?missions`.
+
+- **Data** (`js/missions.js`): the missions are fixed in code. A ticked task is one synced `kv` row, `mission:<task id>` = `{ done, at }`; the current mission is the first one not finished.
+- **Screen** (`js/views/missions.js`, route `#missions`, under Study): totals, then one card per mission that opens to its demo and tasks. Each task has a tick and an *Ask* button; each mission has *Ask about mission n* and *How do I start?*. Study shows a card with the current mission and next task; the command bar lists Missions.
+- **Chat about a mission**: *Ask* opens the assistant with the mission and task already typed in the box (`openAssistant('', { draft })`), so the question goes to whichever AI is set (Claude by key, Claude on the Mac, or Gemini). The tools `get_missions` and `tick_mission_task` let it read the missions and tick a task when the user says it is done; when missions are on, the assistant's context names the current mission, the next task and the owner's setup, and the system prompt tells it to coach one small step at a time.
+- **Test**: `node tests/missions.mjs`.
+
 ## The rebuild: `next/` and `bot/`
 
 A from-scratch Yaver is being built in `next/` (served at `/Yaver-MIII/next/`) and will replace the app at the root once it is approved. It shares no code with the app described in the rest of this page.
@@ -55,4 +64,5 @@ CVT (the computer vision trainer, CaliCoach from Mark II) is its own small app i
 | `cvt/` | CVT itself: camera, pose, rep counting, form scoring, replay |
 | `vendor/` | Anthropic SDK and Leaflet, served as-is |
 | `sw.js` | service worker: offline copy, network first; bump `VERSION` when files change |
-| `tests/` | Playwright tests: `smoke.mjs`, `health.mjs`, `cvt-embed.mjs` |
+| `js/missions.js`, `js/views/missions.js` | inventor missions: the tasks, ticks and the Missions screen |
+| `tests/` | Playwright tests: `smoke.mjs`, `health.mjs`, `cvt-embed.mjs`, `missions.mjs` |

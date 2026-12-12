@@ -95,7 +95,8 @@ export function initAssistant() {
   render();
 }
 
-export function openAssistant(prompt) {
+// openAssistant('text') sends it; openAssistant('', { draft: 'Mission 2 · A*: ' }) puts words in the box for the user to finish.
+export function openAssistant(prompt, { draft } = {}) {
   // On the phone the chat opens out of the gear button like an iris.
   const fab = document.getElementById('fab');
   const r = fab?.getBoundingClientRect();
@@ -106,6 +107,7 @@ export function openAssistant(prompt) {
   haptic();
   scrollDown();
   if (prompt) send(prompt);
+  else if (draft) { const input = el.querySelector('[data-input]'); input.value = draft; autosize(input); input.focus(); input.setSelectionRange(draft.length, draft.length); }
   else if (!matchMedia('(pointer:coarse)').matches) el.querySelector('[data-input]').focus();
 }
 

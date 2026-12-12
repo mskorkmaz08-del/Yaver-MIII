@@ -31,6 +31,7 @@ With the site served on port 8765:
 node tests/smoke.mjs      # onboarding, the program builder, every screen on phone, iPad, laptop
 node tests/health.mjs     # the health tracker, food, Body and CVT data
 node tests/cvt-embed.mjs  # CVT inside the app: frame, full-screen workouts, theme
+node tests/missions.mjs   # inventor missions: ticks, Ask, the AI tools
 ```
 
 `SHOTS=1` saves screenshots to `tests/shots/`. How the app fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
