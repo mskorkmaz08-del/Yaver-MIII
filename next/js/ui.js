@@ -1,6 +1,8 @@
 // Small UI kit: an element builder, icons, sheets, toasts, and the effects that make
 // finishing things feel good (burst, XP float, haptics, a short sound).
 
+import { logoSvg } from './logo.js';
+
 export function h(tag, props = {}, ...kids) {
   const [name, ...cls] = tag.split('.');
   const el = document.createElement(name || 'div');
@@ -133,9 +135,11 @@ export function levelUp(level, title) {
   blip('level'); haptic([20, 40, 20]);
   const el = h('div.levelup', { onclick: () => close() },
     h('div.lu-card', {},
+      h('div.lu-logo', { html: logoSvg(level, { label: `Your logo at level ${level}` }) }),
       h('div.lu-big', {}, 'Level up'),
       h('div.lu-num', {}, String(level)),
       h('div.lu-title', {}, 'You are now a ', h('b', {}, title)),
+      h('div.lu-grew', {}, 'Your logo grew'),
       h('div.lu-tap', {}, 'tap to continue')));
   document.body.append(el);
   requestAnimationFrame(() => el.classList.add('show'));

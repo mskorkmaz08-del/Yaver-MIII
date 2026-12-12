@@ -149,6 +149,11 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(
   await tick(page, 'Tip it over');
   await page.waitForSelector('.levelup.show', { timeout: 5000 });
   ok((await page.textContent('.lu-num')).trim() === '2', 'crossing 100 XP shows the level-up card');
+  ok(await page.locator('.lu-logo svg path').count() === 3, 'the level-up card shows the living logo with three blades at level 2');
+  await page.click('.levelup');
+  await page.waitForSelector('.levelup', { state: 'detached' });
+  ok(await page.locator('.lvl .mark svg path').count() === 3, 'the top bar logo has grown to three blades');
+  ok((await page.getAttribute('link[rel="icon"]', 'href')).startsWith('data:image/svg+xml'), 'the browser tab icon follows the level');
   await shot(page, 'phone-levelup');
   ok(errors.length === 0, 'no console errors on level up' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await ctx.close();
